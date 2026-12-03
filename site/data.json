@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "status": "seed",
-  "last_checked": "2026-12-03",
+  "status": "error",
+  "last_checked": "2026-12-03T19:48:11+09:00",
   "last_success": null,
   "reports": [
     {
