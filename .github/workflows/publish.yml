@@ -1,0 +1,73 @@
+name: Refresh KDCA data and publish
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,9,13 * * 3-5'
+    - cron: '17 9 * * 0-2,6'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - 'site/template.html'
+      - 'requirements.txt'
+      - '.github/workflows/publish.yml'
+concurrency:
+  group: infection-watch-pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      contents: write
+      pages: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Collect and render
+        id: collect
+        continue-on-error: true
+        run: python scripts/update.py
+      - name: Preserve last good data and check status
+        run: |
+          test -s site/data.json && test -s site/index.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data.json site/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh official weekly surveillance snapshot'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - name: Stage public files only
+        run: |
+          mkdir -p public
+          cp site/index.html public/index.html
+          cp site/data.json public/data.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Mark collection failure in job summary
+        if: steps.collect.outcome == 'failure'
+        run: echo 'Official source retrieval/parsing failed; site preserves previous data and shows failure status.' >> "$GITHUB_STEP_SUMMARY"
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
