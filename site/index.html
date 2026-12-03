@@ -1,10 +1,466 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="질병관리청 공식 주간 통계를 한눈에 비교하는 독립형 감염병 현황판"><title>감염병 현황판 · 주간 감시</title>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="질병관리청 공식 주간 통계를 한눈에 비교하는 독립형 감염병 현황판">
+<title>감염병 현황판 · 주간 감시</title>
 <style>
 :root{color-scheme:light;--ink:#172e3c;--muted:#586e7a;--line:#dce6ea;--bg:#f3f7f8;--panel:#fff;--accent:#11666c;--up:#a43328;--down:#166747}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}main{max-width:1160px;margin:auto;padding:28px 24px 48px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.06em;line-height:1.25}h2{font-size:19px;letter-spacing:-.04em}h3{font-size:16px}a{color:var(--accent);text-underline-offset:3px}small,.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.11em;color:var(--accent);margin-bottom:8px}.actions,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid #bacdd3;border-radius:8px;padding:9px 12px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #60b1b6;outline-offset:2px}.primary{background:var(--accent);color:white;border-color:var(--accent)}.meta{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:18px 0;font-size:13px}.status{border-left:3px solid var(--accent);padding:10px 14px;background:#e8f2f2;margin:14px 0;color:#234a50;font-size:14px}.warn{border-color:#b16a28;background:#fff1df;color:#774917}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}.kpi .big{font-size:32px;font-weight:750;letter-spacing:-.05em;line-height:1.4;font-variant-numeric:tabular-nums}.kpi small{display:block}.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}.section{margin-top:24px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.panel{min-width:0}.panel h2{margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:650;white-space:nowrap}td.num,th.num{text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.group{font-size:13px;color:var(--accent);font-weight:800;background:#f2f7f8}.group td{padding:9px}.mini{width:90px;height:27px;display:block;margin-left:auto}.bar-row{display:grid;grid-template-columns:110px 1fr 52px;gap:9px;align-items:center;margin:12px 0;font-size:13px}.bar-track{height:10px;background:#e8eef0;border-radius:4px;overflow:hidden}.bar{height:100%;background:#387e87;border-radius:4px}.bars{margin-top:16px}.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:inherit;font-size:11px;fill:var(--muted)}.chart-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;margin-top:8px}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.chart-empty{display:grid;place-items:center;height:180px;color:var(--muted)}.sources{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.notice{margin-top:10px;font-size:13px;color:var(--muted)}.pill{font-size:12px;color:var(--muted);margin-left:6px}.tag{font-size:12px;background:#edf4f5;border-radius:4px;padding:2px 5px;color:#3d626b}.foot{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){main{padding:20px 14px 36px}header{flex-direction:column;gap:12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi,.panel{padding:13px}.kpi .big{font-size:26px}.panels{grid-template-columns:1fr}.hide-mobile{display:none}th,td{padding:9px 5px;font-size:13px}.section-title{align-items:flex-start}.controls{width:100%}.controls select,.controls input{flex:1;min-width:0}.bar-row{grid-template-columns:104px 1fr 48px}.meta{gap:5px 14px}.kpi small{font-size:12px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e5eef2;--muted:#b1c3ca;--line:#344b55;--bg:#12232b;--panel:#1a303a;--accent:#8bd0d4;--up:#ffad9d;--down:#a6ddb3}.primary{color:#11262c}.group,.tag{background:#243e48;color:#b6dadd}.bar-track{background:#334a53}.bar{background:#64a9b4}.status{background:#203d43;color:#bee2e1}.warn{background:#493421;color:#f8d4a5}}@media print{body{background:white;color:#172e3c}main{padding:0}.actions,.controls{display:none}.panel,.kpi{break-inside:avoid}.status{background:white}.section{break-inside:avoid}}
-</style></head><body><main><header><div><div class="eyebrow">WEEKLY PUBLIC HEALTH WATCH</div><h1>국내 감염병 현황판</h1><p class="muted">질병관리청 표본감시 · 비공식 시각화 · 전국</p></div><div class="actions"><button id="share" class="primary">링크 공유</button><button id="csv">CSV 저장</button><button onclick="window.print()">인쇄</button></div></header>
-<div class="meta"><strong id="period"></strong><span id="publication"></span><span id="checked"></span><a id="report" target="_blank" rel="noopener noreferrer">공식 원본 ↗</a></div><div id="status" class="status" role="status"></div><div id="kpis" class="kpis"></div>
-<section class="section"><div class="section-title"><h2>질환별 주간 발생 규모</h2><div class="controls"><label class="sr" for="week">보고서 주차</label><select id="week"></select><label class="sr" for="group">분류</label><select id="group"><option value="all">전체 분류</option></select><label class="sr" for="query">질환 검색</label><input id="query" type="search" placeholder="질환 검색"></div></div><div class="panel"><table><thead><tr><th>질환 / 지표</th><th class="num">이번 주</th><th class="num">전주 대비</th><th class="num hide-mobile">최근 추이</th><th class="num">출처</th></tr></thead><tbody id="rows"></tbody></table><p class="notice">≈는 공식 합계와 구성비로 계산한 근삿값입니다. ‘미확인’은 0명이 아니라 해당 주차 요약에서 확인할 수 없는 값입니다. 표본감시 입원환자, 신고환자, 외래 의심환자, 검출률은 서로 비교하거나 합산할 수 없습니다.</p></div></section>
-<div class="panels section"><section class="panel"><h2>호흡기 입원 추이</h2><p class="muted">독감 · RSV · 코로나19 / 동일한 입원 지표</p><div id="trend"></div><div class="chart-legend" id="legend"></div></section><section class="panel"><h2>호흡기 바이러스 검출률</h2><p class="muted">의원급 외래 호흡기감염 의심환자의 검사 검체 기준</p><div class="bars" id="bars"></div><p class="notice">국민 전체 감염률이 아니며, 검출률의 합계가 100%일 필요는 없습니다.</p></section></div>
-<section class="section panel"><h2>영유아 · 어린이</h2><div id="child"></div></section><section class="section panel"><h2>공식 원자료 및 해석</h2><p class="muted">모든 수치는 전국 지정 표본감시 의료기관 자료입니다. 서울·관악구 및 전수감시 질환은 아래 공식 포털에서 별도 확인하십시오.</p><div class="sources"><a id="list" target="_blank" rel="noopener noreferrer">질병관리청 주간소식지</a><a href="https://dportal.kdca.go.kr/pot/is/st/searchView.do" target="_blank" rel="noopener noreferrer">표본감시 상세 통계</a><a href="https://dportal.kdca.go.kr/pot/is/dashboardEDW.do" target="_blank" rel="noopener noreferrer">전수감시 현황</a><a href="https://www.kdca.go.kr/" target="_blank" rel="noopener noreferrer">질병관리청 보도자료</a><a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener noreferrer">WHO 발생 소식</a></div><p class="notice">자동 수집은 주간소식지의 공개 HTML 요약을 대상으로 합니다. 수~금 12:17·18:17·22:17, 나머지 요일 18:17(KST)에 확인하도록 구성했습니다. 발표가 늦거나 파싱이 실패하면 마지막 정상 자료를 유지합니다. 지역별·모든 병원체·공식 긴급 경보는 현재 자동 집계 범위에 포함되지 않습니다.</p></section><footer class="foot muted">감염병 현황판 · 의료 진단 도구가 아닙니다. <span id="toast" role="status"></span></footer></main>
-<script id="data" type="application/json">{"schema": 1, "status": "error", "last_checked": "2026-12-03T19:48:11+09:00", "last_success": null, "reports": [{"year": 2026, "week": 47, "published": "2026-11-25", "revised": "2026-11-27", "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2", "values": {"ili": {"value": 41.1, "approx": false, "previous": 37, "series": [{"week": 44, "value": 22.8}, {"week": 45, "value": 28.9}, {"week": 46, "value": 37}, {"week": 47, "value": 41.1}]}, "flu_adm": {"value": 970, "approx": false, "previous": 930, "series": [{"week": 44, "value": 460}, {"week": 45, "value": 639}, {"week": 46, "value": 930}, {"week": 47, "value": 970}]}, "flu_pcr": {"value": 37.7, "approx": false, "previous": 33.1, "series": [{"week": 44, "value": 30}, {"week": 45, "value": 27.7}, {"week": 46, "value": 33.1}, {"week": 47, "value": 37.7}]}, "covid_adm": {"value": 215, "approx": false, "previous": 226, "series": [{"week": 44, "value": 174}, {"week": 45, "value": 196}, {"week": 46, "value": 226}, {"week": 47, "value": 215}]}, "covid_pcr": {"value": 5.7, "approx": false, "previous": 7.3, "series": [{"week": 44, "value": 8.6}, {"week": 45, "value": 7.8}, {"week": 46, "value": 7.3}, {"week": 47, "value": 5.7}]}, "viral_total": {"value": 2075, "approx": false, "previous": 1964, "last_year": 1603}, "bacterial_total": {"value": 40, "approx": false, "previous": 40, "last_year": 55}, "gi_total": {"value": 469, "approx": false, "previous": 464}, "sari_total": {"value": 367, "approx": false, "previous": 352, "last_year": 344}, "hfmd": {"value": 4, "approx": false, "previous": 3.8}, "entero": {"value": 7, "approx": false, "previous": 15}, "hfmd_child": {"value": 5.9, "approx": false}, "rhino_adm": {"value": 392, "approx": true}, "rhino_pcr": {"value": 18.8, "approx": false}, "rsv_pcr": {"value": 5.9, "approx": false}, "myco_adm": {"value": 34, "approx": true}, "chlamydia_adm": {"value": 6, "approx": true}, "campy": {"value": 85, "approx": true, "change": 10.4}, "salmonella": {"value": 66, "approx": true}, "ecoli": {"value": 49, "approx": true}, "noro": {"value": 125, "approx": true, "change": 19}, "rota": {"value": 43, "approx": true}, "rsv_adm": {"value": 214, "previous": 170, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do", "series": [{"week": 44, "value": 92}, {"week": 45, "value": 106}, {"week": 46, "value": 170}, {"week": 47, "value": 214}]}}}, {"year": 2026, "week": 46, "published": "2026-11-19", "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261119172118068&q_bbsSn=1010&q_clsfNo=2", "values": {"viral_total": {"value": 1964, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "bacterial_total": {"value": 40, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "gi_total": {"value": 464, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "sari_total": {"value": 352, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "hfmd": {"value": 3.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "entero": {"value": 15, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rhino_pcr": {"value": 27.1, "approx": false}, "hfmd_child": {"value": 5.8, "approx": false}, "ili": {"value": 37, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 930, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 33.1, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 226, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 7.3, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 170, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}, "rhino_adm": {"value": 364, "approx": true}, "noro": {"value": 105, "approx": true}}}, {"year": 2026, "week": 45, "published": "2026-11-12", "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261112163809554&q_bbsSn=1010&q_clsfNo=2", "values": {"viral_total": {"value": 1560, "approx": false}, "bacterial_total": {"value": 46, "approx": false}, "gi_total": {"value": 536, "approx": false}, "sari_total": {"value": 343, "approx": false}, "hfmd": {"value": 4.3, "approx": false}, "entero": {"value": 9, "approx": false}, "rhino_pcr": {"value": 26.9, "approx": false}, "hfmd_child": {"value": 6.6, "approx": false}, "ili": {"value": 28.9, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 639, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 27.7, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 196, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 7.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 106, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}, "rhino_adm": {"value": 393, "approx": true}, "noro": {"value": 96, "approx": true}}}, {"year": 2026, "week": 44, "published": null, "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2", "values": {"ili": {"value": 22.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 460, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 30, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 174, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 8.6, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 92, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}}}], "metrics": {"flu_adm": {"name": "독감", "group": "호흡기 입원", "unit": "명"}, "rsv_adm": {"name": "RSV", "group": "호흡기 입원", "unit": "명"}, "covid_adm": {"name": "코로나19", "group": "호흡기 입원", "unit": "명"}, "rhino_adm": {"name": "리노바이러스", "group": "호흡기 입원", "unit": "명"}, "hmpv_adm": {"name": "메타뉴모바이러스", "group": "호흡기 입원", "unit": "명"}, "adeno_adm": {"name": "아데노바이러스", "group": "호흡기 입원", "unit": "명"}, "para_adm": {"name": "파라인플루엔자", "group": "호흡기 입원", "unit": "명"}, "boca_adm": {"name": "보카바이러스", "group": "호흡기 입원", "unit": "명"}, "seasonal_corona_adm": {"name": "계절성 코로나바이러스", "group": "호흡기 입원", "unit": "명"}, "myco_adm": {"name": "마이코플라스마 폐렴균", "group": "호흡기 입원", "unit": "명"}, "chlamydia_adm": {"name": "클라미디아 폐렴균", "group": "호흡기 입원", "unit": "명"}, "noro": {"name": "노로바이러스", "group": "장관감염 신고", "unit": "명"}, "rota": {"name": "로타바이러스 A형", "group": "장관감염 신고", "unit": "명"}, "campy": {"name": "캄필로박터균", "group": "장관감염 신고", "unit": "명"}, "salmonella": {"name": "살모넬라균", "group": "장관감염 신고", "unit": "명"}, "ecoli": {"name": "병원성대장균", "group": "장관감염 신고", "unit": "명"}, "entero": {"name": "엔테로바이러스", "group": "기타 신고", "unit": "명"}, "ili": {"name": "독감 의심환자", "group": "외래 의심환자", "unit": "명/천 명"}, "hfmd": {"name": "수족구병 의심환자", "group": "외래 의심환자", "unit": "명/천 명"}, "hfmd_child": {"name": "수족구병 (0~6세)", "group": "외래 의심환자", "unit": "명/천 명"}, "flu_pcr": {"name": "독감", "group": "호흡기 검출률", "unit": "%"}, "rsv_pcr": {"name": "RSV", "group": "호흡기 검출률", "unit": "%"}, "covid_pcr": {"name": "코로나19", "group": "호흡기 검출률", "unit": "%"}, "rhino_pcr": {"name": "리노바이러스", "group": "호흡기 검출률", "unit": "%"}, "hmpv_pcr": {"name": "메타뉴모바이러스", "group": "호흡기 검출률", "unit": "%"}, "adeno_pcr": {"name": "아데노바이러스", "group": "호흡기 검출률", "unit": "%"}, "para_pcr": {"name": "파라인플루엔자", "group": "호흡기 검출률", "unit": "%"}, "boca_pcr": {"name": "보카바이러스", "group": "호흡기 검출률", "unit": "%"}, "seasonal_corona_pcr": {"name": "계절성 코로나바이러스", "group": "호흡기 검출률", "unit": "%"}, "viral_total": {"name": "바이러스성 호흡기감염 합계", "group": "감시 합계", "unit": "명"}, "bacterial_total": {"name": "세균성 호흡기감염 합계", "group": "감시 합계", "unit": "명"}, "gi_total": {"name": "장관감염증 합계", "group": "감시 합계", "unit": "명"}, "sari_total": {"name": "중증급성호흡기감염증", "group": "감시 합계", "unit": "명"}}, "bulletin_list": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbsList.do?q_bbsSn=1010&q_clsfNo=2&q_currPage=1&q_searchVal=%ED%91%9C%EB%B3%B8%EA%B0%90%EC%8B%9C", "rsv_note": {"year": 2026, "week": 47, "published": "2026-12-01", "share": 86.9, "total": 582, "child": 506, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}}</script><script>
-'use strict';const DATA=JSON.parse(document.getElementById('data').textContent);const $=id=>document.getElementById(id),M=DATA.metrics,R=DATA.reports;const fmt=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:2});const order=['호흡기 입원','장관감염 신고','기타 신고','외래 의심환자','호흡기 검출률','감시 합계'];const colors=['#c45e46','#22868e','#6674a8'];const allowedHost=new Set(['dportal.kdca.go.kr','kdca.go.kr','www.kdca.go.kr']);function safeURL(s){try{const u=new URL(s);return u.protocol==='https:'&&allowedHost.has(u.hostname)?u.href:'#'}catch{return '#'}}function e(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}function source(url,label='원본'){const a=e('a',label);a.href=safeURL(url);a.target='_blank';a.rel='noopener noreferrer';return a}function key(r){return `${r.year}-${r.week}`}function prevKey(r){if(r.week>1)return `${r.year}-${r.week-1}`;const candidates=R.filter(x=>x.year===r.year-1);return candidates.length?key(candidates[0]):''}function series(r,k){const map=new Map();for(const p of [...R].reverse()){if(p.year>r.year||(p.year===r.year&&p.week>r.week))continue;const val=p.values[k];if(val)map.set(key(p),val.value);if(val?.series)for(const s of val.series){const yr=s.week>p.week?p.year-1:p.year;map.set(`${yr}-${s.week}`,s.value)}}return [...map].sort((a,b)=>{const [ay,aw]=a[0].split('-').map(Number),[by,bw]=b[0].split('-').map(Number);return ay-by||aw-bw}).slice(-12)}function change(r,k){const v=r.values[k];if(!v)return null;if(v.change!==undefined)return {n:v.change,pp:false,approx:false};const old=R.find(x=>key(x)===prevKey(r))?.values[k];const p=v.previous??old?.value;if(p===undefined||p===null)return null;const pp=M[k].unit==='%';if(!pp&&p===0)return v.value===0?{n:0,pp:false,approx:!!v.approx}:null;return {n:pp?v.value-p:(v.value-p)*100/p,pp,approx:v.previous===undefined&&(!!v.approx||!!old?.approx)}}function changeText(c){if(!c)return '—';const n=Math.round(c.n*10)/10;return `${c.approx?'≈ ':''}${n>0?'▲ ':n<0?'▼ ':''}${fmt(Math.abs(n))}${c.pp?'%p':'%'}`}function changeClass(c){return c?.n>0?'up':c?.n<0?'down':'muted'}function value(r,k){const v=r.values[k];return v?`${v.approx?'≈ ':''}${fmt(v.value)}${M[k].unit==='%'?'%':M[k].unit==='명/천 명'?'명/천 명':'명'}`:'미확인'}function startEnd(r){const jan=new Date(Date.UTC(r.year,0,1));jan.setUTCDate(jan.getUTCDate()-jan.getUTCDay()+(r.week-1)*7);const end=new Date(jan);end.setUTCDate(end.getUTCDate()+6);return `${jan.toISOString().slice(0,10)} ~ ${end.toISOString().slice(0,10)}`}function svgEl(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}function spark(r,k){const s=series(r,k);if(s.length<2)return e('span','—','muted');const max=Math.max(...s.map(x=>x[1])),min=Math.min(...s.map(x=>x[1])),svg=svgEl('svg',{viewBox:'0 0 90 27',class:'mini',role:'img','aria-label':s.map(x=>`${x[0]} ${x[1]}`).join(', ')});const points=s.map((p,i)=>`${3+i*84/(s.length-1)},${23-(p[1]-min)*19/(max-min||1)}`).join(' ');svg.append(svgEl('polyline',{points,stroke:'#3b8c94','stroke-width':2,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'}));return svg}function table(r){const q=$('query').value.trim().toLowerCase(),g=$('group').value,body=$('rows');body.replaceChildren();let count=0;for(const group of order){if(g!=='all'&&g!==group)continue;let keys=Object.keys(M).filter(k=>M[k].group===group&&M[k].name.toLowerCase().includes(q));keys.sort((a,b)=>(r.values[b]?.value??-1)-(r.values[a]?.value??-1));if(!keys.length)continue;const gr=e('tr',undefined,'group'),th=e('td',group);th.colSpan=5;gr.append(th);body.append(gr);for(const k of keys){count++;const row=e('tr'),v=r.values[k],name=e('td',M[k].name);const c=change(r,k);if(!v){const prev=R.find(p=>key(p)!==key(r)&&(p.year<r.year||p.year===r.year&&p.week<r.week)&&p.values[k]);if(prev)name.append(e('small',` · ${prev.week}주 ${value(prev,k)}`));}row.append(name,e('td',value(r,k),'num'),e('td',changeText(c),'num '+changeClass(c)));const trend=e('td',undefined,'num hide-mobile');trend.append(spark(r,k));row.append(trend);const src=e('td',undefined,'num');src.append(v?source(v.source||r.source,v.approx?'계산':'원본'):e('span','—','muted'));row.append(src);body.append(row)}}if(!count){const row=e('tr'),td=e('td','검색 결과가 없습니다.');td.colSpan=5;row.append(td);body.append(row)}}function chart(r){const ks=['flu_adm','rsv_adm','covid_adm'],all=ks.map(k=>new Map(series(r,k))),weeks=[...new Set(all.flatMap(m=>[...m.keys()]))].sort((a,b)=>{const [ay,aw]=a.split('-').map(Number),[by,bw]=b.split('-').map(Number);return ay-by||aw-bw}).slice(-12);const wrap=$('trend');wrap.replaceChildren();$('legend').replaceChildren();if(weeks.length<2){wrap.append(e('div','추이 자료 부족','chart-empty'));return}const max=Math.max(1,...all.flatMap(m=>[...m.values()])),top=Math.ceil(max/250)*250;const w=500,h=240,l=47,t=18,b=36,rr=20,svg=svgEl('svg',{viewBox:`0 0 ${w} ${h}`,class:'chart',role:'img','aria-label':'최근 호흡기 입원환자 추이'});const x=i=>l+i*(w-l-rr)/(weeks.length-1),y=v=>h-b-v*(h-b-t)/top;for(let i=0;i<=4;i++){const v=top*i/4;svg.append(svgEl('line',{x1:l,x2:w-rr,y1:y(v),y2:y(v),stroke:'#9dafb6','stroke-opacity':.35}));const lab=svgEl('text',{x:l-8,y:y(v)+4,'text-anchor':'end'});lab.textContent=fmt(v);svg.append(lab)}for(let i=0;i<weeks.length;i++){if(weeks.length>8&&i%2&&i!==weeks.length-1)continue;const lab=svgEl('text',{x:x(i),y:h-13,'text-anchor':'middle'});lab.textContent=weeks[i].split('-')[1]+'주';svg.append(lab)}all.forEach((m,j)=>{let last=null;weeks.forEach((wk,i)=>{if(!m.has(wk)){last=null;return}const v=m.get(wk);if(last)svg.append(svgEl('line',{x1:last[0],y1:last[1],x2:x(i),y2:y(v),stroke:colors[j],'stroke-width':2.5}));const c=svgEl('circle',{cx:x(i),cy:y(v),r:3.5,fill:colors[j]});const tt=svgEl('title');tt.textContent=`${M[ks[j]].name} ${wk}주 ${fmt(v)}명`;c.append(tt);svg.append(c);last=[x(i),y(v)]});const el=e('span'),sw=e('i',undefined,'key');sw.style.background=colors[j];el.append(sw,document.createTextNode(M[ks[j]].name));$('legend').append(el)});wrap.append(svg)}function bars(r){const wrap=$('bars');wrap.replaceChildren();const ks=Object.keys(M).filter(k=>M[k].group==='호흡기 검출률'&&r.values[k]).sort((a,b)=>r.values[b].value-r.values[a].value);for(const k of ks){const row=e('div',undefined,'bar-row'),track=e('div',undefined,'bar-track'),bar=e('div',undefined,'bar');bar.style.width=r.values[k].value+'%';track.append(bar);row.append(e('span',M[k].name),track,e('strong',value(r,k),'num'));wrap.append(row)}if(!ks.length)wrap.append(e('p','이번 주 검출률 자료 미확인','muted'))}function render(){const r=R.find(p=>key(p)===$('week').value)||R[0];$('period').textContent=`${r.year}년 ${r.week}주차 · ${startEnd(r)}`;$('publication').textContent=`발표 ${r.published||'별도 확인 안 됨'}${r.revised?' · 정정 '+r.revised:''}`;$('checked').textContent=`자료 확인 ${DATA.last_checked||'미확인'}`;$('report').href=safeURL(r.source);$('list').href=safeURL(DATA.bulletin_list);const age=Math.floor((Date.now()-Date.parse(R[0].published+'T00:00:00+09:00'))/86400000);let status=DATA.status==='error'?'최근 자동 수집 실패 · 마지막 정상 자료를 표시합니다.':DATA.status==='seed'?'초기 확인 자료 · 자동 수집은 배포 후 시작됩니다.':'공식 주간소식지 수집 성공 · 새 발표와 정정을 재확인합니다.';if(age>10)status+=' 최신 보고서 발표 후 10일 이상 경과: 원본에서 새 발표 여부를 확인하세요.';$('status').textContent=status;$('status').className='status'+(DATA.status==='error'||age>10?' warn':'');$('kpis').replaceChildren();for(const k of ['ili','viral_total','rsv_adm','gi_total']){const tile=e('div',undefined,'kpi'),c=change(r,k);tile.append(e('small',M[k].name),e('div',value(r,k),'big'),e('small',changeText(c)+' 전주 대비',changeClass(c)));if(r.values[k]?.last_year){const v=r.values[k];tile.append(e('small',`전년 동기 ${fmt(v.last_year)}명`))}$('kpis').append(tile)}table(r);chart(r);bars(r);const child=$('child');child.replaceChildren(e('p',`수족구병 0~6세 외래 의심환자: ${value(r,'hfmd_child')}`));const note=DATA.rsv_note;if(note&&r.year===note.year&&r.week===note.week){const p=e('p',`RSV: 최근 4주 입원환자 ${note.total}명 중 0~6세 ${note.child}명 (${note.share}%). `);p.append(source(note.source,'12월 1일 보도자료'));child.append(p)}else if(note){const p=e('p',`RSV 영유아 비중: 이번 주 별도 확인되지 않음. 이전 ${note.year}년 ${note.week}주 발표: ${note.share}% (최근 4주 기준). `,'muted');p.append(source(note.source));child.append(p)}}for(const r of R){const o=e('option',`${r.year}년 ${r.week}주차`);o.value=key(r);$('week').append(o)}for(const g of order){const o=e('option',g);o.value=g;$('group').append(o)}$('week').addEventListener('change',render);$('group').addEventListener('change',()=>table(R.find(r=>key(r)===$('week').value)||R[0]));$('query').addEventListener('input',()=>table(R.find(r=>key(r)===$('week').value)||R[0]));$('share').addEventListener('click',async()=>{if(!/^https?:$/.test(location.protocol)){alert('이 파일은 로컬 미리보기입니다. 웹에 배포한 뒤 링크를 공유할 수 있습니다.');return}try{if(navigator.share){await navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$('toast').textContent='링크가 복사되었습니다.'}else prompt('공유할 주소',location.href)}catch(err){if(err.name!=='AbortError')prompt('공유할 주소',location.href)}});$('csv').addEventListener('click',()=>{const r=R.find(p=>key(p)===$('week').value)||R[0],esc=s=>'"'+String(s??'').replaceAll('"','""')+'"';const rows=[['연도','주차','질환','분류','단위','값','근삿값','출처'],...Object.entries(M).map(([k,m])=>[r.year,r.week,m.name,m.group,m.unit,r.values[k]?.value??'',r.values[k]?.approx?'예':'',r.values[k]?.source||r.source])];const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=e('a');a.href=url;a.download=`감염병-${key(r)}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});render();</script></body></html>
+
+html:lang(en) h1, html:lang(en) h2 {letter-spacing:-.025em}
+.header-main{min-width:0;flex:1}.header-tools{display:flex;flex-direction:column;gap:12px;align-items:flex-end}.language-control{display:flex;gap:8px;align-items:center;font-size:13px}.language-control select{max-width:180px}.actions{justify-content:flex-end}th{white-space:normal}td:first-child{overflow-wrap:anywhere}.table-wrap{width:100%;overflow-x:auto}table{table-layout:fixed}.col-name{width:37%}.col-value{width:20%}.col-change{width:17%}.col-trend{width:16%}.col-source{width:10%}.value-number{font-variant-numeric:tabular-nums;white-space:nowrap}.value-unit{display:block;white-space:normal;font-size:11px;color:var(--muted);line-height:1.4;font-weight:400;letter-spacing:normal}.kpi .value-unit{font-size:12px;margin-bottom:8px}.kpi small:first-child{min-height:3.2em}.kpi .big{line-height:1.2;margin:7px 0}.previous-value{display:block;font-size:11px}td.num{white-space:normal;overflow-wrap:anywhere}.bar-row{grid-template-columns:minmax(110px,1.2fr) minmax(60px,1fr) 52px}.bar-row>span{overflow-wrap:anywhere}.bar-row .value-unit{display:none}.notice+.notice{margin-top:8px}.group td{overflow-wrap:normal}.meta>*{max-width:100%;overflow-wrap:anywhere}.pill{margin-left:0}.print-language{display:none}
+@media(max-width:760px){.header-tools{width:100%;align-items:flex-start}.actions{justify-content:flex-start}.kpi small:first-child{min-height:3.2em}.col-name{width:37%}.col-value{width:24%}.col-change{width:23%}.col-trend{display:none}.col-source{width:16%}.bar-row{grid-template-columns:minmax(104px,1.2fr) minmax(50px,1fr) 48px}th{line-height:1.4}.controls input{flex-basis:100%}td.num,th.num{overflow-wrap:anywhere}.kpi .value-unit{font-size:11px}.language-control{flex-wrap:wrap}}
+@media print{.header-tools{display:none}.print-language{display:block}.table-wrap{overflow:visible}body{--ink:#172e3c;--muted:#586e7a;--line:#dce6ea;--bg:#fff;--panel:#fff;--accent:#11666c;--up:#a43328;--down:#166747}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="header-main">
+      <div class="eyebrow" data-i18n="eyebrow">WEEKLY PUBLIC HEALTH WATCH</div>
+      <h1 data-i18n="heading">국내 감염병 현황판</h1>
+      <p class="muted" data-i18n="subtitle">질병관리청 표본감시 · 비공식 시각화 · 전국</p>
+      <p class="print-language muted" id="print-language"></p>
+    </div>
+    <div class="header-tools">
+      <div class="language-control">
+        <label for="language" data-i18n="language">언어</label>
+        <select id="language" autocomplete="off">
+          <option value="ko" lang="ko">한국어</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="share" class="primary" data-i18n="share">링크 공유</button>
+        <button id="csv" data-i18n="csv">CSV 저장</button>
+        <button id="print" data-i18n="print">인쇄</button>
+      </div>
+    </div>
+  </header>
+  <div class="meta">
+    <strong id="period"></strong><span id="publication"></span><span id="checked"></span>
+    <a id="report" target="_blank" rel="noopener noreferrer" hreflang="ko" data-i18n="originalReport">공식 원본 (한국어) ↗</a>
+  </div>
+  <div id="status" class="status" role="status"></div>
+  <div id="kpis" class="kpis"></div>
+  <section class="section">
+    <div class="section-title">
+      <h2 data-i18n="weeklyHeading">질환별 주간 발생 규모</h2>
+      <div class="controls">
+        <label class="sr" for="week" data-i18n="reportWeek">보고서 주차</label><select id="week"></select>
+        <label class="sr" for="group" data-i18n="category">분류</label><select id="group"></select>
+        <label class="sr" for="query" data-i18n="search">질환 검색</label><input id="query" type="search" placeholder="질환 검색">
+      </div>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table aria-describedby="table-note">
+          <colgroup><col class="col-name"><col class="col-value"><col class="col-change"><col class="col-trend"><col class="col-source"></colgroup>
+          <thead><tr>
+            <th scope="col" data-i18n="metricColumn">질환 / 지표</th>
+            <th scope="col" class="num" data-i18n="currentWeek">이번 주</th>
+            <th scope="col" class="num" data-i18n="previousWeek">전주 대비</th>
+            <th scope="col" class="num hide-mobile" data-i18n="recentTrend">최근 추이</th>
+            <th scope="col" class="num" data-i18n="sourceColumn">출처</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="notice" id="table-note" data-i18n="tableNote"></p>
+    </div>
+  </section>
+  <div class="panels section">
+    <section class="panel">
+      <h2 data-i18n="admissionsHeading">호흡기 입원 추이</h2>
+      <p class="muted" data-i18n="admissionsSubtitle"></p>
+      <div id="trend"></div><div class="chart-legend" id="legend"></div>
+    </section>
+    <section class="panel">
+      <h2 data-i18n="detectionHeading">호흡기 바이러스 검출률</h2>
+      <p class="muted" data-i18n="detectionSubtitle"></p>
+      <div class="bars" id="bars"></div><p class="notice" data-i18n="detectionNote"></p>
+    </section>
+  </div>
+  <section class="section panel"><h2 data-i18n="childrenHeading">영유아 · 어린이</h2><div id="child"></div></section>
+  <section class="section panel">
+    <h2 data-i18n="sourcesHeading">공식 원자료 및 해석</h2><p class="muted" data-i18n="sourcesIntro"></p>
+    <div class="sources">
+      <a id="list" target="_blank" rel="noopener noreferrer" hreflang="ko" data-i18n="sourceBulletin">질병관리청 주간소식지</a>
+      <a href="https://dportal.kdca.go.kr/pot/is/st/searchView.do" target="_blank" rel="noopener noreferrer" hreflang="ko" data-i18n="sourceSentinel">표본감시 상세 통계</a>
+      <a href="https://dportal.kdca.go.kr/pot/is/dashboardEDW.do" target="_blank" rel="noopener noreferrer" hreflang="ko" data-i18n="sourceAll">전수감시 현황</a>
+      <a href="https://www.kdca.go.kr/" target="_blank" rel="noopener noreferrer" hreflang="ko" data-i18n="sourcePress">질병관리청 홈페이지·보도자료</a>
+      <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener noreferrer" hreflang="en" data-i18n="sourceWho">WHO 발생 소식</a>
+    </div>
+    <p class="notice" data-i18n="collectionNote"></p>
+    <p class="notice" data-i18n="translationNote"></p>
+  </section>
+  <footer class="foot muted"><span data-i18n="footer">감염병 현황판 · 의료 진단 도구가 아닙니다.</span> <span id="toast" role="status" aria-live="polite"></span></footer>
+</main>
+<noscript>이 현황판은 JavaScript가 필요합니다. / This dashboard requires JavaScript. / このダッシュボードにはJavaScriptが必要です。 / 此看板需要启用JavaScript。</noscript>
+<script id="data" type="application/json">{"schema": 1, "status": "error", "last_checked": "2026-12-03T19:48:11+09:00", "last_success": null, "reports": [{"year": 2026, "week": 47, "published": "2026-11-25", "revised": "2026-11-27", "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2", "values": {"ili": {"value": 41.1, "approx": false, "previous": 37, "series": [{"week": 44, "value": 22.8}, {"week": 45, "value": 28.9}, {"week": 46, "value": 37}, {"week": 47, "value": 41.1}]}, "flu_adm": {"value": 970, "approx": false, "previous": 930, "series": [{"week": 44, "value": 460}, {"week": 45, "value": 639}, {"week": 46, "value": 930}, {"week": 47, "value": 970}]}, "flu_pcr": {"value": 37.7, "approx": false, "previous": 33.1, "series": [{"week": 44, "value": 30}, {"week": 45, "value": 27.7}, {"week": 46, "value": 33.1}, {"week": 47, "value": 37.7}]}, "covid_adm": {"value": 215, "approx": false, "previous": 226, "series": [{"week": 44, "value": 174}, {"week": 45, "value": 196}, {"week": 46, "value": 226}, {"week": 47, "value": 215}]}, "covid_pcr": {"value": 5.7, "approx": false, "previous": 7.3, "series": [{"week": 44, "value": 8.6}, {"week": 45, "value": 7.8}, {"week": 46, "value": 7.3}, {"week": 47, "value": 5.7}]}, "viral_total": {"value": 2075, "approx": false, "previous": 1964, "last_year": 1603}, "bacterial_total": {"value": 40, "approx": false, "previous": 40, "last_year": 55}, "gi_total": {"value": 469, "approx": false, "previous": 464}, "sari_total": {"value": 367, "approx": false, "previous": 352, "last_year": 344}, "hfmd": {"value": 4, "approx": false, "previous": 3.8}, "entero": {"value": 7, "approx": false, "previous": 15}, "hfmd_child": {"value": 5.9, "approx": false}, "rhino_adm": {"value": 392, "approx": true}, "rhino_pcr": {"value": 18.8, "approx": false}, "rsv_pcr": {"value": 5.9, "approx": false}, "myco_adm": {"value": 34, "approx": true}, "chlamydia_adm": {"value": 6, "approx": true}, "campy": {"value": 85, "approx": true, "change": 10.4}, "salmonella": {"value": 66, "approx": true}, "ecoli": {"value": 49, "approx": true}, "noro": {"value": 125, "approx": true, "change": 19}, "rota": {"value": 43, "approx": true}, "rsv_adm": {"value": 214, "previous": 170, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do", "series": [{"week": 44, "value": 92}, {"week": 45, "value": 106}, {"week": 46, "value": 170}, {"week": 47, "value": 214}]}}}, {"year": 2026, "week": 46, "published": "2026-11-19", "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261119172118068&q_bbsSn=1010&q_clsfNo=2", "values": {"viral_total": {"value": 1964, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "bacterial_total": {"value": 40, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "gi_total": {"value": 464, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "sari_total": {"value": 352, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "hfmd": {"value": 3.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "entero": {"value": 15, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rhino_pcr": {"value": 27.1, "approx": false}, "hfmd_child": {"value": 5.8, "approx": false}, "ili": {"value": 37, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 930, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 33.1, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 226, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 7.3, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 170, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}, "rhino_adm": {"value": 364, "approx": true}, "noro": {"value": 105, "approx": true}}}, {"year": 2026, "week": 45, "published": "2026-11-12", "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261112163809554&q_bbsSn=1010&q_clsfNo=2", "values": {"viral_total": {"value": 1560, "approx": false}, "bacterial_total": {"value": 46, "approx": false}, "gi_total": {"value": 536, "approx": false}, "sari_total": {"value": 343, "approx": false}, "hfmd": {"value": 4.3, "approx": false}, "entero": {"value": 9, "approx": false}, "rhino_pcr": {"value": 26.9, "approx": false}, "hfmd_child": {"value": 6.6, "approx": false}, "ili": {"value": 28.9, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 639, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 27.7, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 196, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 7.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 106, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}, "rhino_adm": {"value": 393, "approx": true}, "noro": {"value": 96, "approx": true}}}, {"year": 2026, "week": 44, "published": null, "revised": null, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2", "values": {"ili": {"value": 22.8, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_adm": {"value": 460, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "flu_pcr": {"value": 30, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_adm": {"value": 174, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "covid_pcr": {"value": 8.6, "approx": false, "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261125170119381&q_bbsSn=1010&q_clsfNo=2"}, "rsv_adm": {"value": 92, "approx": false, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}}}], "metrics": {"flu_adm": {"name": "독감", "group": "호흡기 입원", "unit": "명"}, "rsv_adm": {"name": "RSV", "group": "호흡기 입원", "unit": "명"}, "covid_adm": {"name": "코로나19", "group": "호흡기 입원", "unit": "명"}, "rhino_adm": {"name": "리노바이러스", "group": "호흡기 입원", "unit": "명"}, "hmpv_adm": {"name": "메타뉴모바이러스", "group": "호흡기 입원", "unit": "명"}, "adeno_adm": {"name": "아데노바이러스", "group": "호흡기 입원", "unit": "명"}, "para_adm": {"name": "파라인플루엔자", "group": "호흡기 입원", "unit": "명"}, "boca_adm": {"name": "보카바이러스", "group": "호흡기 입원", "unit": "명"}, "seasonal_corona_adm": {"name": "계절성 코로나바이러스", "group": "호흡기 입원", "unit": "명"}, "myco_adm": {"name": "마이코플라스마 폐렴균", "group": "호흡기 입원", "unit": "명"}, "chlamydia_adm": {"name": "클라미디아 폐렴균", "group": "호흡기 입원", "unit": "명"}, "noro": {"name": "노로바이러스", "group": "장관감염 신고", "unit": "명"}, "rota": {"name": "로타바이러스 A형", "group": "장관감염 신고", "unit": "명"}, "campy": {"name": "캄필로박터균", "group": "장관감염 신고", "unit": "명"}, "salmonella": {"name": "살모넬라균", "group": "장관감염 신고", "unit": "명"}, "ecoli": {"name": "병원성대장균", "group": "장관감염 신고", "unit": "명"}, "entero": {"name": "엔테로바이러스", "group": "기타 신고", "unit": "명"}, "ili": {"name": "독감 의심환자", "group": "외래 의심환자", "unit": "명/천 명"}, "hfmd": {"name": "수족구병 의심환자", "group": "외래 의심환자", "unit": "명/천 명"}, "hfmd_child": {"name": "수족구병 (0~6세)", "group": "외래 의심환자", "unit": "명/천 명"}, "flu_pcr": {"name": "독감", "group": "호흡기 검출률", "unit": "%"}, "rsv_pcr": {"name": "RSV", "group": "호흡기 검출률", "unit": "%"}, "covid_pcr": {"name": "코로나19", "group": "호흡기 검출률", "unit": "%"}, "rhino_pcr": {"name": "리노바이러스", "group": "호흡기 검출률", "unit": "%"}, "hmpv_pcr": {"name": "메타뉴모바이러스", "group": "호흡기 검출률", "unit": "%"}, "adeno_pcr": {"name": "아데노바이러스", "group": "호흡기 검출률", "unit": "%"}, "para_pcr": {"name": "파라인플루엔자", "group": "호흡기 검출률", "unit": "%"}, "boca_pcr": {"name": "보카바이러스", "group": "호흡기 검출률", "unit": "%"}, "seasonal_corona_pcr": {"name": "계절성 코로나바이러스", "group": "호흡기 검출률", "unit": "%"}, "viral_total": {"name": "바이러스성 호흡기감염 합계", "group": "감시 합계", "unit": "명"}, "bacterial_total": {"name": "세균성 호흡기감염 합계", "group": "감시 합계", "unit": "명"}, "gi_total": {"name": "장관감염증 합계", "group": "감시 합계", "unit": "명"}, "sari_total": {"name": "중증급성호흡기감염증", "group": "감시 합계", "unit": "명"}}, "bulletin_list": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbsList.do?q_bbsSn=1010&q_clsfNo=2&q_currPage=1&q_searchVal=%ED%91%9C%EB%B3%B8%EA%B0%90%EC%8B%9C", "rsv_note": {"year": 2026, "week": 47, "published": "2026-12-01", "share": 86.9, "total": 582, "child": 506, "source": "https://kdca.go.kr/bbs/kdca/42/313647/artclView.do"}}</script>
+<script id="translations" type="application/json">{"ko": {"locale": "ko-KR", "title": "감염병 현황판 · 주간 감시", "description": "질병관리청 공식 주간 통계를 한눈에 비교하는 독립형 감염병 현황판", "ui": {"eyebrow": "WEEKLY PUBLIC HEALTH WATCH", "heading": "국내 감염병 현황판", "subtitle": "질병관리청 표본감시 · 비공식 시각화 · 전국", "language": "언어", "share": "링크 공유", "csv": "CSV 저장", "print": "인쇄", "originalReport": "공식 원본 (한국어) ↗", "weeklyHeading": "질환별 주간 발생 규모", "reportWeek": "보고서 주차", "category": "분류", "allCategories": "전체 분류", "search": "질환 검색", "metricColumn": "질환 / 지표", "currentWeek": "이번 주", "previousWeek": "전주 대비", "recentTrend": "최근 추이", "sourceColumn": "출처", "tableNote": "≈는 공식 합계와 구성비로 계산한 근삿값입니다. ‘미확인’은 0명이 아니라 해당 주차 요약에서 확인할 수 없는 값입니다. 표본감시 입원환자, 신고환자, 외래 의심환자, 검출률은 서로 비교하거나 합산할 수 없습니다. 검출률의 전주 대비는 퍼센트포인트(%p)입니다.", "admissionsHeading": "호흡기 입원 추이", "admissionsSubtitle": "독감 · RSV · 코로나19 / 동일한 입원 지표", "detectionHeading": "호흡기 바이러스 검출률", "detectionSubtitle": "의원급 외래 호흡기감염 의심환자의 검사 검체 기준", "detectionNote": "국민 전체 감염률이 아니며, 검출률의 합계가 100%일 필요는 없습니다.", "childrenHeading": "영유아 · 어린이", "sourcesHeading": "공식 원자료 및 해석", "sourcesIntro": "모든 수치는 전국 지정 표본감시 의료기관 자료입니다. 서울·관악구 및 전수감시 질환은 아래 공식 포털에서 별도 확인하십시오.", "sourceBulletin": "질병관리청 주간소식지", "sourceSentinel": "표본감시 상세 통계", "sourceAll": "전수감시 현황", "sourcePress": "질병관리청 홈페이지·보도자료", "sourceWho": "WHO 발생 소식", "collectionNote": "자동 수집은 주간소식지의 공개 HTML 요약을 대상으로 합니다. 수~금 12:17·18:17·22:17, 나머지 요일 18:17(KST)에 확인하도록 구성했습니다. 발표가 늦거나 수집이 실패하면 기존 저장 자료를 유지합니다. 지역별·모든 병원체·공식 긴급 경보는 현재 자동 집계 범위에 포함되지 않습니다.", "translationNote": "화면 번역은 이용 편의를 위한 것으로 질병관리청의 공식 번역이 아닙니다. 모든 언어에서 같은 통계와 출처를 사용하며 한국어 원자료를 기준으로 합니다. 시각은 한국 표준시(KST, UTC+9)로 표시합니다.", "footer": "감염병 현황판 · 의료 진단 도구가 아닙니다.", "unavailable": "미확인", "sourceOriginal": "원본", "sourceCalculated": "계산", "searchEmpty": "검색 결과가 없습니다.", "trendEmpty": "추이 자료 부족", "detectionEmpty": "이번 주 검출률 자료 미확인", "trendAria": "최근 호흡기 입원환자 추이", "sparkAria": "{metric} 추이: {values}", "period": "{year}년 {week}주차 · {range}", "weekLabel": "{year}년 {week}주차", "weekShort": "{week}주", "publication": "발표 {date}", "revision": " · 정정 {date}", "checked": "자료 확인 {date}", "unchecked": "별도 확인 안 됨", "statusError": "최근 자동 수집 실패 · 기존 저장 자료를 표시합니다.", "statusSeed": "초기 저장 자료 · 자동 수집이 아직 성공하지 않았습니다.", "statusOk": "공식 주간소식지 수집 성공 · 새 발표와 정정을 재확인합니다.", "statusStale": "최신 저장 보고서 발표 후 10일 이상 경과: 원본에서 새 발표 여부를 확인하세요.", "kpiComparison": "{change} 전주 대비", "lastYear": "전년 동기 {value}", "olderValue": "이전 확인값: {week}, {value}", "childHfmd": "수족구병 0~6세 외래 의심환자: {value}", "rsvCurrent": "RSV: 최근 4주 입원환자 {total}명 중 0~6세 {child}명 ({share}%). ", "rsvPrevious": "RSV 영유아 비중: 이번 주 별도 확인되지 않음. 이전 {week} 발표: {share}% (최근 4주 기준). ", "pressDate": "{date} 보도자료", "linkCopied": "링크가 복사되었습니다.", "sharePrompt": "공유할 주소", "localPreview": "이 파일은 로컬 미리보기입니다. 웹에 배포한 뒤 링크를 공유할 수 있습니다.", "approxYes": "예", "pointSuffix": "%p"}, "units": {"count": "명", "per1000": "명/외래환자 1,000명", "percent": "%"}, "groups": {"호흡기 입원": "호흡기 입원", "장관감염 신고": "장관감염 신고", "기타 신고": "기타 신고", "외래 의심환자": "외래 의심환자", "호흡기 검출률": "호흡기 검출률", "감시 합계": "감시 합계"}, "metrics": {"flu_adm": "독감", "rsv_adm": "RSV", "covid_adm": "코로나19", "rhino_adm": "리노바이러스", "hmpv_adm": "메타뉴모바이러스", "adeno_adm": "아데노바이러스", "para_adm": "파라인플루엔자", "boca_adm": "보카바이러스", "seasonal_corona_adm": "계절성 코로나바이러스", "myco_adm": "마이코플라스마 폐렴균", "chlamydia_adm": "클라미디아 폐렴균", "noro": "노로바이러스", "rota": "로타바이러스 A형", "campy": "캄필로박터균", "salmonella": "살모넬라균", "ecoli": "병원성대장균", "entero": "엔테로바이러스", "ili": "독감 의심환자", "hfmd": "수족구병 의심환자", "hfmd_child": "수족구병 (0~6세)", "flu_pcr": "독감", "rsv_pcr": "RSV", "covid_pcr": "코로나19", "rhino_pcr": "리노바이러스", "hmpv_pcr": "메타뉴모바이러스", "adeno_pcr": "아데노바이러스", "para_pcr": "파라인플루엔자", "boca_pcr": "보카바이러스", "seasonal_corona_pcr": "계절성 코로나바이러스", "viral_total": "바이러스성 호흡기감염 합계", "bacterial_total": "세균성 호흡기감염 합계", "gi_total": "장관감염증 합계", "sari_total": "중증급성호흡기감염증"}, "csvHeaders": ["연도", "주차", "질환 / 지표", "분류", "단위", "값", "근삿값", "출처"]}, "en": {"locale": "en-US", "title": "Infection Watch · South Korea", "description": "Weekly infectious disease statistics from the Korea Disease Control and Prevention Agency, in one independent dashboard.", "ui": {"eyebrow": "WEEKLY PUBLIC HEALTH WATCH", "heading": "South Korea Infection Watch", "subtitle": "KDCA sentinel surveillance · Independent visualization · Nationwide", "language": "Language", "share": "Share link", "csv": "Save CSV", "print": "Print", "originalReport": "Official report (Korean) ↗", "weeklyHeading": "Weekly disease indicators", "reportWeek": "Reporting week", "category": "Category", "allCategories": "All categories", "search": "Search diseases", "metricColumn": "Disease / indicator", "currentWeek": "This week", "previousWeek": "Weekly change", "recentTrend": "Recent trend", "sourceColumn": "Source", "tableNote": "≈ indicates an estimate calculated from an official total and percentage. “Not available” does not mean zero; the figure was not available in that week's summary. Hospitalizations, reported cases, suspected cases among outpatients, and detection rates use different measures and must not be added or directly compared. Changes in detection rates are percentage points (pp).", "admissionsHeading": "Respiratory hospitalizations", "admissionsSubtitle": "Influenza · RSV · COVID-19 / The same hospitalization measure", "detectionHeading": "Respiratory virus detection rates", "detectionSubtitle": "Tested specimens from outpatients with suspected respiratory infections at sentinel clinics", "detectionNote": "These are not infection rates for the whole population. The detection rates do not have to add up to 100%.", "childrenHeading": "Infants and children", "sourcesHeading": "Official sources and interpretation", "sourcesIntro": "All figures come from designated sentinel healthcare institutions nationwide in South Korea. Use the official portals below for regional data, including Seoul and Gwanak-gu, and diseases under mandatory surveillance.", "sourceBulletin": "KDCA weekly bulletin (Korean)", "sourceSentinel": "Sentinel surveillance statistics (Korean)", "sourceAll": "Mandatory surveillance dashboard (Korean)", "sourcePress": "KDCA website / press releases (Korean)", "sourceWho": "WHO Disease Outbreak News", "collectionNote": "The scheduled collector checks the public HTML summaries of KDCA weekly bulletins at 12:17, 18:17 and 22:17 KST on Wednesday–Friday, and at 18:17 KST on other days. If publication is delayed or collection fails, previously stored data remain visible. Regional data, all pathogens, and official emergency alerts are outside the current automated coverage.", "translationNote": "Interface translations are provided for convenience and are not official KDCA translations. Statistics and source links are identical in every language; Korean source documents remain authoritative. Times are shown in Korea Standard Time (KST, UTC+9).", "footer": "Infection Watch · Not a medical diagnostic tool.", "unavailable": "Not available", "sourceOriginal": "Original", "sourceCalculated": "Calculated", "searchEmpty": "No matching diseases or indicators.", "trendEmpty": "Not enough trend data", "detectionEmpty": "Detection rates are not available for this week.", "trendAria": "Recent respiratory hospitalization trends", "sparkAria": "{metric} trend: {values}", "period": "{year} · Week {week} · {range}", "weekLabel": "{year} · Week {week}", "weekShort": "W{week}", "publication": "Published {date}", "revision": " · Revised {date}", "checked": "Last checked {date}", "unchecked": "Not confirmed", "statusError": "The latest automated collection failed. Previously stored data are displayed.", "statusSeed": "Initial stored data. Automated collection has not yet succeeded.", "statusOk": "Official weekly bulletin collected successfully. New releases and revisions are checked on schedule.", "statusStale": "More than 10 days have passed since the latest stored report was published. Check the official source for newer releases.", "kpiComparison": "{change} from previous week", "lastYear": "Same week last year: {value}", "olderValue": "Previous available figure: {week}, {value}", "childHfmd": "Suspected hand, foot and mouth disease in outpatients aged 0–6: {value}", "rsvCurrent": "RSV: {child} of {total} hospitalized patients over the last four weeks were aged 0–6 ({share}%). ", "rsvPrevious": "RSV share aged 0–6: not separately confirmed for this week. Previous figure for {week}: {share}% (four-week period). ", "pressDate": "Press release, {date} (Korean)", "linkCopied": "Link copied.", "sharePrompt": "Copy this link to share", "localPreview": "This is a local preview. Publish it on the web to share a link.", "approxYes": "Yes", "pointSuffix": " pp"}, "units": {"count": "people", "per1000": "per 1,000 outpatients", "percent": "%"}, "groups": {"호흡기 입원": "Respiratory hospitalizations", "장관감염 신고": "Reported intestinal infections", "기타 신고": "Other reported infections", "외래 의심환자": "Suspected cases among outpatients", "호흡기 검출률": "Respiratory detection rates", "감시 합계": "Surveillance totals"}, "metrics": {"flu_adm": "Influenza", "rsv_adm": "RSV", "covid_adm": "COVID-19", "rhino_adm": "Rhinovirus", "hmpv_adm": "Human metapneumovirus", "adeno_adm": "Adenovirus", "para_adm": "Parainfluenza virus", "boca_adm": "Bocavirus", "seasonal_corona_adm": "Seasonal coronavirus", "myco_adm": "Mycoplasma pneumoniae", "chlamydia_adm": "Chlamydia pneumoniae", "noro": "Norovirus", "rota": "Group A rotavirus", "campy": "Campylobacter", "salmonella": "Salmonella", "ecoli": "Pathogenic E. coli", "entero": "Enterovirus", "ili": "Influenza-like illness (ILI)", "hfmd": "Suspected hand, foot and mouth disease", "hfmd_child": "Hand, foot and mouth disease (ages 0–6)", "flu_pcr": "Influenza", "rsv_pcr": "RSV", "covid_pcr": "COVID-19", "rhino_pcr": "Rhinovirus", "hmpv_pcr": "Human metapneumovirus", "adeno_pcr": "Adenovirus", "para_pcr": "Parainfluenza virus", "boca_pcr": "Bocavirus", "seasonal_corona_pcr": "Seasonal coronavirus", "viral_total": "Viral respiratory infections: total", "bacterial_total": "Bacterial respiratory infections: total", "gi_total": "Intestinal infections: total", "sari_total": "Severe acute respiratory infection (SARI)"}, "csvHeaders": ["Year", "Week", "Disease / indicator", "Category", "Unit", "Value", "Approximate", "Source"]}, "ja": {"locale": "ja-JP", "title": "韓国の感染症動向 · 週次サーベイランス", "description": "韓国疾病管理庁（KDCA）の感染症に関する週次統計を一覧で確認できる非公式ダッシュボードです。", "ui": {"eyebrow": "感染症の週次動向", "heading": "韓国の感染症動向", "subtitle": "韓国疾病管理庁（KDCA）の定点サーベイランス · 非公式の可視化 · 韓国全国", "language": "言語", "share": "リンクを共有", "csv": "CSVを保存", "print": "印刷", "originalReport": "公式報告書（韓国語）↗", "weeklyHeading": "疾患別の週次指標", "reportWeek": "報告週", "category": "分類", "allCategories": "すべての分類", "search": "疾患を検索", "metricColumn": "疾患 / 指標", "currentWeek": "今週", "previousWeek": "前週比", "recentTrend": "最近の推移", "sourceColumn": "出典", "tableNote": "≈は公式の合計値と構成比から算出した概算値です。「未確認」は0人を意味せず、その週の概要では確認できなかった値を示します。入院患者数、届出患者数、外来患者中の疑い例、検出率は異なる指標であり、直接比較したり合算したりすることはできません。検出率の前週との差はパーセントポイント（pt）で示します。", "admissionsHeading": "呼吸器感染症の入院患者数の推移", "admissionsSubtitle": "インフルエンザ · RSV · COVID-19 / 同じ入院患者数の指標", "detectionHeading": "呼吸器ウイルスの検出率", "detectionSubtitle": "定点診療所を受診した呼吸器感染症が疑われる外来患者の検査検体に基づく値", "detectionNote": "国民全体の感染率ではありません。検出率の合計が100%になるとは限りません。", "childrenHeading": "乳幼児・小児", "sourcesHeading": "公式資料と読み方", "sourcesIntro": "すべての数値は韓国全国の指定された定点医療機関の資料に基づきます。ソウル・冠岳区などの地域別データや全数把握対象の疾患は、以下の公式ポータルで別途ご確認ください。", "sourceBulletin": "KDCA週報（韓国語）", "sourceSentinel": "定点サーベイランスの詳細統計（韓国語）", "sourceAll": "全数把握の状況（韓国語）", "sourcePress": "KDCA公式サイト・報道発表（韓国語）", "sourceWho": "WHO感染症発生情報", "collectionNote": "自動収集の対象は、KDCA週報の公開HTML概要です。韓国標準時（KST）で水～金曜日の12:17・18:17・22:17、その他の曜日の18:17に確認する設定です。発表が遅れたり収集に失敗したりした場合は、保存済みのデータを表示します。地域別データ、すべての病原体、公式の緊急警報を網羅するものではありません。", "translationNote": "画面の翻訳は利用者の便宜のために提供するもので、KDCAの公式翻訳ではありません。どの言語でも統計値と出典リンクは同じです。情報の確認には韓国語の原資料を基準としてください。時刻は韓国標準時（KST、UTC+9）で表示します。", "footer": "感染症動向ダッシュボード · 医療診断のためのツールではありません。", "unavailable": "未確認", "sourceOriginal": "原資料", "sourceCalculated": "算出", "searchEmpty": "該当する疾患・指標がありません。", "trendEmpty": "推移を表示するためのデータが不足しています", "detectionEmpty": "今週の検出率は確認できていません。", "trendAria": "最近の呼吸器感染症の入院患者数の推移", "sparkAria": "{metric}の推移：{values}", "period": "{year}年 第{week}週 · {range}", "weekLabel": "{year}年 第{week}週", "weekShort": "第{week}週", "publication": "発表 {date}", "revision": " · 訂正 {date}", "checked": "最終確認 {date}", "unchecked": "未確認", "statusError": "直近の自動収集に失敗しました。保存済みのデータを表示しています。", "statusSeed": "初期保存データを表示しています。自動収集はまだ成功していません。", "statusOk": "公式週報の収集に成功しました。新しい発表や訂正を定期的に確認します。", "statusStale": "保存済みの最新報告書の発表から10日以上が経過しています。公式サイトで新しい発表の有無をご確認ください。", "kpiComparison": "前週比 {change}", "lastYear": "前年同週 {value}", "olderValue": "前回確認できた値：{week}、{value}", "childHfmd": "0～6歳の外来患者における手足口病の疑い例：{value}", "rsvCurrent": "RSV：直近4週間の入院患者{total}人のうち、0～6歳は{child}人（{share}%）でした。 ", "rsvPrevious": "RSVの0～6歳の割合：今週の値は別途確認できていません。以前の{week}の値は{share}%（4週間の集計）です。 ", "pressDate": "{date}の報道発表（韓国語）", "linkCopied": "リンクをコピーしました。", "sharePrompt": "共有するリンクをコピーしてください", "localPreview": "これはローカルのプレビューです。リンクを共有するには、ウェブ上で公開してください。", "approxYes": "はい", "pointSuffix": " pt"}, "units": {"count": "人", "per1000": "人／外来患者1,000人", "percent": "%"}, "groups": {"호흡기 입원": "呼吸器感染症の入院患者", "장관감염 신고": "腸管感染症の届出患者", "기타 신고": "その他の感染症の届出患者", "외래 의심환자": "外来患者中の疑い例", "호흡기 검출률": "呼吸器ウイルスの検出率", "감시 합계": "サーベイランスの合計"}, "metrics": {"flu_adm": "インフルエンザ", "rsv_adm": "RSV", "covid_adm": "COVID-19", "rhino_adm": "ライノウイルス", "hmpv_adm": "ヒトメタニューモウイルス", "adeno_adm": "アデノウイルス", "para_adm": "パラインフルエンザウイルス", "boca_adm": "ボカウイルス", "seasonal_corona_adm": "季節性コロナウイルス", "myco_adm": "肺炎マイコプラズマ", "chlamydia_adm": "肺炎クラミジア", "noro": "ノロウイルス", "rota": "A群ロタウイルス", "campy": "カンピロバクター", "salmonella": "サルモネラ", "ecoli": "病原性大腸菌", "entero": "エンテロウイルス", "ili": "インフルエンザ様疾患（ILI）", "hfmd": "手足口病の疑い例", "hfmd_child": "手足口病（0～6歳）", "flu_pcr": "インフルエンザ", "rsv_pcr": "RSV", "covid_pcr": "COVID-19", "rhino_pcr": "ライノウイルス", "hmpv_pcr": "ヒトメタニューモウイルス", "adeno_pcr": "アデノウイルス", "para_pcr": "パラインフルエンザウイルス", "boca_pcr": "ボカウイルス", "seasonal_corona_pcr": "季節性コロナウイルス", "viral_total": "ウイルス性呼吸器感染症の合計", "bacterial_total": "細菌性呼吸器感染症の合計", "gi_total": "腸管感染症の合計", "sari_total": "重症急性呼吸器感染症（SARI）"}, "csvHeaders": ["年", "週", "疾患 / 指標", "分類", "単位", "値", "概算値", "出典"]}, "zh-CN": {"locale": "zh-CN", "title": "韩国传染病监测看板 · 每周数据", "description": "在独立数据看板中，一览韩国疾病管理厅发布的每周传染病统计数据。", "ui": {"eyebrow": "每周公共卫生监测", "heading": "韩国传染病监测看板", "subtitle": "韩国疾病管理厅哨点监测 · 非官方可视化 · 韩国全国", "language": "语言", "share": "分享链接", "csv": "下载 CSV", "print": "打印", "originalReport": "官方报告（韩文）↗", "weeklyHeading": "各疾病每周监测指标", "reportWeek": "报告周次", "category": "分类", "allCategories": "全部分类", "search": "搜索疾病", "metricColumn": "疾病 / 指标", "currentWeek": "本周", "previousWeek": "较上周变化", "recentTrend": "近期趋势", "sourceColumn": "来源", "tableNote": "≈ 表示根据官方总数及占比计算的近似值。“暂无数据”不等于零，而是该周摘要中未能确认此数值。住院患者数、报告病例数、门诊疑似病例指标和检出率的统计口径不同，不能直接比较或相加。检出率较上周的变化以百分点计算。", "admissionsHeading": "呼吸道感染住院趋势", "admissionsSubtitle": "流感 · RSV · COVID-19 / 相同口径的住院指标", "detectionHeading": "呼吸道病毒检出率", "detectionSubtitle": "基于哨点诊所中疑似呼吸道感染门诊患者的检测标本", "detectionNote": "这些数据不是全体人口的感染率，各病毒检出率之和也不一定为 100%。", "childrenHeading": "婴幼儿及儿童", "sourcesHeading": "官方数据来源与解读", "sourcesIntro": "所有数值均来自韩国全国指定哨点监测医疗机构。首尔、冠岳区等地区数据及全数监测疾病的数据，请另行查阅以下官方门户。", "sourceBulletin": "韩国疾病管理厅周报（韩文）", "sourceSentinel": "哨点监测详细统计（韩文）", "sourceAll": "全数监测概况（韩文）", "sourcePress": "韩国疾病管理厅官网及新闻稿（韩文）", "sourceWho": "世卫组织疫情通报", "collectionNote": "自动采集对象为韩国疾病管理厅周报公开的 HTML 摘要。系统计划于每周三至周五 12:17、18:17、22:17，以及其他日期 18:17（韩国标准时间 KST）检查更新。若发布延迟或采集失败，将保留此前保存的数据。自动汇总目前不提供地区细分数据，不覆盖所有病原体，也不收集官方紧急警报。", "translationNote": "界面翻译仅为方便阅读，并非韩国疾病管理厅的官方译文。所有语言版本使用相同的统计数据和来源链接，以韩文原始资料为准。时间均以韩国标准时间（KST，UTC+9）显示。", "footer": "传染病监测看板 · 不用于医学诊断。", "unavailable": "暂无数据", "sourceOriginal": "原文", "sourceCalculated": "计算值", "searchEmpty": "未找到匹配的疾病或指标。", "trendEmpty": "趋势数据不足", "detectionEmpty": "本周暂无检出率数据。", "trendAria": "近期呼吸道感染住院患者趋势", "sparkAria": "{metric}趋势：{values}", "period": "{year}年第{week}周 · {range}", "weekLabel": "{year}年第{week}周", "weekShort": "第{week}周", "publication": "发布于 {date}", "revision": " · 修订于 {date}", "checked": "最近检查 {date}", "unchecked": "尚未确认", "statusError": "最近一次自动采集失败，当前显示此前保存的数据。", "statusSeed": "当前为初始保存数据，自动采集尚未成功。", "statusOk": "已成功采集官方周报，系统将按计划检查新报告及修订内容。", "statusStale": "最近保存的报告发布至今已超过 10 天，请前往官方来源确认是否有新报告。", "kpiComparison": "较上周 {change}", "lastYear": "去年同期：{value}", "olderValue": "此前可用数据：{week}，{value}", "childHfmd": "0～6 岁门诊患者中的手足口病疑似病例：{value}", "rsvCurrent": "RSV：最近四周共 {total} 名住院患者，其中 0～6 岁儿童 {child} 名（{share}%）。 ", "rsvPrevious": "RSV 住院患者中 0～6 岁儿童的占比：本周未单独确认。此前{week}公布的占比为 {share}%（四周统计期）。 ", "pressDate": "{date}新闻稿（韩文）", "linkCopied": "链接已复制。", "sharePrompt": "复制此链接以分享", "localPreview": "这是本地预览，请先部署到网站再分享链接。", "approxYes": "是", "pointSuffix": "个百分点"}, "units": {"count": "人", "per1000": "人/每千名门诊患者", "percent": "%"}, "groups": {"호흡기 입원": "呼吸道感染住院患者", "장관감염 신고": "肠道感染报告病例", "기타 신고": "其他感染报告病例", "외래 의심환자": "门诊疑似病例", "호흡기 검출률": "呼吸道病原体检出率", "감시 합계": "监测合计"}, "metrics": {"flu_adm": "流感", "rsv_adm": "呼吸道合胞病毒（RSV）", "covid_adm": "COVID-19", "rhino_adm": "鼻病毒", "hmpv_adm": "人偏肺病毒", "adeno_adm": "腺病毒", "para_adm": "副流感病毒", "boca_adm": "博卡病毒", "seasonal_corona_adm": "季节性冠状病毒", "myco_adm": "肺炎支原体", "chlamydia_adm": "肺炎衣原体", "noro": "诺如病毒", "rota": "A 组轮状病毒", "campy": "弯曲菌", "salmonella": "沙门菌", "ecoli": "致病性大肠杆菌", "entero": "肠道病毒", "ili": "流感样病例（ILI）", "hfmd": "手足口病疑似病例", "hfmd_child": "手足口病（0～6 岁）", "flu_pcr": "流感", "rsv_pcr": "呼吸道合胞病毒（RSV）", "covid_pcr": "COVID-19", "rhino_pcr": "鼻病毒", "hmpv_pcr": "人偏肺病毒", "adeno_pcr": "腺病毒", "para_pcr": "副流感病毒", "boca_pcr": "博卡病毒", "seasonal_corona_pcr": "季节性冠状病毒", "viral_total": "病毒性呼吸道感染合计", "bacterial_total": "细菌性呼吸道感染合计", "gi_total": "肠道感染合计", "sari_total": "严重急性呼吸道感染（SARI）"}, "csvHeaders": ["年份", "周次", "疾病 / 指标", "分类", "单位", "数值", "是否为近似值", "来源"]}}</script>
+<script>'use strict';
+
+const $ = id => document.getElementById(id);
+const DATA = JSON.parse($('data').textContent);
+const I18N = JSON.parse($('translations').textContent);
+const M = DATA.metrics;
+const R = DATA.reports;
+const LANGUAGES = ['ko', 'en', 'ja', 'zh-CN'];
+const STORAGE_KEY = 'infection-watch.language';
+const order = ['호흡기 입원', '장관감염 신고', '기타 신고', '외래 의심환자', '호흡기 검출률', '감시 합계'];
+const colors = ['#c45e46', '#22868e', '#6674a8'];
+const allowedHost = new Set(['dportal.kdca.go.kr', 'kdca.go.kr', 'www.kdca.go.kr']);
+let language = 'ko';
+
+function canonicalLanguage(value) {
+  const aliases = {'ko': 'ko', 'ko-kr': 'ko', 'en': 'en', 'en-us': 'en', 'en-gb': 'en', 'ja': 'ja', 'ja-jp': 'ja', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN'};
+  return aliases[String(value || '').toLowerCase()] || null;
+}
+
+function initialLanguage() {
+  const requested = new URL(location.href).searchParams.get('lang');
+  // An explicit URL choice takes precedence over this device's preference.
+  if (requested !== null) return canonicalLanguage(requested) || 'ko';
+  try { return canonicalLanguage(localStorage.getItem(STORAGE_KEY)) || 'ko'; }
+  catch { return 'ko'; }
+}
+
+function dictionary() { return I18N[language] || I18N.ko; }
+function t(name, values = {}) {
+  const text = dictionary().ui[name] ?? I18N.ko.ui[name] ?? name;
+  return text.replace(/\{([a-zA-Z]+)\}/g, (token, key) => values[key] ?? token);
+}
+function metricName(k) { return dictionary().metrics[k] ?? I18N.ko.metrics[k] ?? M[k].name; }
+function groupName(group) { return dictionary().groups[group] ?? I18N.ko.groups[group] ?? group; }
+function unit(k) {
+  return dictionary().units[M[k].unit === '%' ? 'percent' : M[k].unit === '명/천 명' ? 'per1000' : 'count'];
+}
+function fmt(n) { return Number(n).toLocaleString(dictionary().locale, {maximumFractionDigits: 2}); }
+
+function dateText(raw) {
+  if (!raw) return t('unchecked');
+  const hasTime = String(raw).includes('T');
+  const date = new Date(hasTime ? raw : raw + 'T00:00:00+09:00');
+  if (!Number.isFinite(date.getTime())) return t('unchecked');
+  const options = {timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric'};
+  if (hasTime) Object.assign(options, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  return new Intl.DateTimeFormat(dictionary().locale, options).format(date) + (hasTime ? ' KST' : '');
+}
+
+function safeURL(s) {
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && allowedHost.has(u.hostname) ? u.href : '#';
+  } catch { return '#'; }
+}
+function e(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function source(url, label = t('sourceOriginal')) {
+  const a = e('a', label);
+  a.href = safeURL(url);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.hreflang = 'ko';
+  return a;
+}
+function key(r) { return `${r.year}-${r.week}`; }
+function selectedReport() { return R.find(r => key(r) === $('week').value) || R[0]; }
+function weekLabel(r) { return t('weekLabel', {year: r.year, week: r.week}); }
+function prevKey(r) {
+  if (r.week > 1) return `${r.year}-${r.week - 1}`;
+  const candidates = R.filter(x => x.year === r.year - 1);
+  return candidates.length ? key(candidates[0]) : '';
+}
+function series(r, k) {
+  const map = new Map();
+  for (const p of [...R].reverse()) {
+    if (p.year > r.year || (p.year === r.year && p.week > r.week)) continue;
+    const val = p.values[k];
+    if (val) map.set(key(p), val.value);
+    if (val?.series) for (const s of val.series) {
+      const year = s.week > p.week ? p.year - 1 : p.year;
+      map.set(`${year}-${s.week}`, s.value);
+    }
+  }
+  return [...map].sort((a, b) => compareWeek(a[0], b[0])).slice(-12);
+}
+function compareWeek(a, b) {
+  const [ay, aw] = a.split('-').map(Number), [by, bw] = b.split('-').map(Number);
+  return ay - by || aw - bw;
+}
+function change(r, k) {
+  const v = r.values[k];
+  if (!v) return null;
+  if (v.change !== undefined) return {n: v.change, pp: false, approx: false};
+  const old = R.find(x => key(x) === prevKey(r))?.values[k];
+  const p = v.previous ?? old?.value;
+  if (p === undefined || p === null) return null;
+  const pp = M[k].unit === '%';
+  if (!pp && p === 0) return v.value === 0 ? {n: 0, pp: false, approx: !!v.approx} : null;
+  return {n: pp ? v.value - p : (v.value - p) * 100 / p, pp, approx: v.previous === undefined && (!!v.approx || !!old?.approx)};
+}
+function changeText(c) {
+  if (!c) return '—';
+  const n = Math.round(c.n * 10) / 10;
+  return `${c.approx ? '≈ ' : ''}${n > 0 ? '▲ ' : n < 0 ? '▼ ' : ''}${fmt(Math.abs(n))}${c.pp ? t('pointSuffix') : '%'}`;
+}
+function changeClass(c) { return c?.n > 0 ? 'up' : c?.n < 0 ? 'down' : 'muted'; }
+function numberText(v) { return `${v.approx ? '≈ ' : ''}${fmt(v.value)}`; }
+function valueText(r, k) {
+  const v = r.values[k];
+  return v ? `${numberText(v)}${M[k].unit === '%' ? '' : ' '}${unit(k)}` : t('unavailable');
+}
+function valueElement(r, k, tag = 'span', cls = '') {
+  const el = e(tag, undefined, cls), v = r.values[k];
+  if (!v) { el.textContent = t('unavailable'); return el; }
+  el.append(e('span', numberText(v) + (M[k].unit === '%' ? '%' : ''), 'value-number'));
+  if (M[k].unit !== '%') el.append(e('span', unit(k), 'value-unit'));
+  return el;
+}
+function startEnd(r) {
+  const start = new Date(Date.UTC(r.year, 0, 1));
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay() + (r.week - 1) * 7);
+  const end = new Date(start);
+  end.setUTCDate(end.getUTCDate() + 6);
+  return `${dateText(start.toISOString().slice(0, 10))} – ${dateText(end.toISOString().slice(0, 10))}`;
+}
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+function spark(r, k) {
+  const s = series(r, k);
+  if (s.length < 2) return e('span', '—', 'muted');
+  const max = Math.max(...s.map(x => x[1])), min = Math.min(...s.map(x => x[1]));
+  const values = s.map(([wk, n]) => {
+    const [year, week] = wk.split('-');
+    return `${weekLabel({year, week})}: ${fmt(n)} ${unit(k)}`;
+  }).join('; ');
+  const svg = svgEl('svg', {viewBox: '0 0 90 27', class: 'mini', role: 'img', 'aria-label': t('sparkAria', {metric: metricName(k), values})});
+  const points = s.map((p, i) => `${3 + i * 84 / (s.length - 1)},${23 - (p[1] - min) * 19 / (max - min || 1)}`).join(' ');
+  svg.append(svgEl('polyline', {points, stroke: '#3b8c94', 'stroke-width': 2, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+  return svg;
+}
+function table(r) {
+  const q = $('query').value.trim().toLocaleLowerCase(), g = $('group').value, body = $('rows');
+  body.replaceChildren();
+  let count = 0;
+  for (const group of order) {
+    if (g !== 'all' && g !== group) continue;
+    // Search across the translated names, original names and stable metric IDs.
+    const keys = Object.keys(M).filter(k => M[k].group === group &&
+      [k, M[k].name, ...LANGUAGES.map(lang => I18N[lang]?.metrics[k] || '')].join(' ').toLocaleLowerCase().includes(q));
+    keys.sort((a, b) => (r.values[b]?.value ?? -1) - (r.values[a]?.value ?? -1));
+    if (!keys.length) continue;
+    const gr = e('tr', undefined, 'group'), heading = e('td', groupName(group));
+    heading.colSpan = 5;
+    gr.append(heading);
+    body.append(gr);
+    for (const k of keys) {
+      count++;
+      const row = e('tr'), v = r.values[k], name = e('td', metricName(k)), c = change(r, k);
+      row.dataset.metric = k;
+      if (!v) {
+        const prev = R.find(p => (p.year < r.year || p.year === r.year && p.week < r.week) && p.values[k]);
+        if (prev) name.append(e('small', t('olderValue', {week: weekLabel(prev), value: valueText(prev, k)}), 'previous-value'));
+      }
+      row.append(name, valueElement(r, k, 'td', 'num'), e('td', changeText(c), 'num ' + changeClass(c)));
+      const trend = e('td', undefined, 'num hide-mobile');
+      trend.append(spark(r, k));
+      row.append(trend);
+      const src = e('td', undefined, 'num');
+      src.append(v ? source(v.source || r.source, t(v.approx ? 'sourceCalculated' : 'sourceOriginal')) : e('span', '—', 'muted'));
+      row.append(src);
+      body.append(row);
+    }
+  }
+  if (!count) {
+    const row = e('tr'), td = e('td', t('searchEmpty'));
+    td.colSpan = 5;
+    row.append(td);
+    body.append(row);
+  }
+}
+function chart(r) {
+  const ks = ['flu_adm', 'rsv_adm', 'covid_adm'], all = ks.map(k => new Map(series(r, k)));
+  const weeks = [...new Set(all.flatMap(m => [...m.keys()]))].sort(compareWeek).slice(-12);
+  const wrap = $('trend');
+  wrap.replaceChildren();
+  $('legend').replaceChildren();
+  if (weeks.length < 2) { wrap.append(e('div', t('trendEmpty'), 'chart-empty')); return; }
+  const max = Math.max(1, ...all.flatMap(m => [...m.values()])), top = Math.ceil(max / 250) * 250;
+  const w = 500, h = 240, left = 47, right = 20, topMargin = 18, bottom = 36;
+  const svg = svgEl('svg', {viewBox: `0 0 ${w} ${h}`, class: 'chart', role: 'img', 'aria-label': t('trendAria')});
+  const x = i => left + i * (w - left - right) / (weeks.length - 1), y = v => h - bottom - v * (h - bottom - topMargin) / top;
+  for (let i = 0; i <= 4; i++) {
+    const v = top * i / 4;
+    svg.append(svgEl('line', {x1: left, x2: w - right, y1: y(v), y2: y(v), stroke: '#9dafb6', 'stroke-opacity': .35}));
+    const label = svgEl('text', {x: left - 8, y: y(v) + 4, 'text-anchor': 'end'});
+    label.textContent = fmt(v);
+    svg.append(label);
+  }
+  for (let i = 0; i < weeks.length; i++) {
+    if (weeks.length > 8 && i % 2 && i !== weeks.length - 1) continue;
+    const label = svgEl('text', {x: x(i), y: h - 13, 'text-anchor': 'middle'});
+    label.textContent = t('weekShort', {week: weeks[i].split('-')[1]});
+    svg.append(label);
+  }
+  all.forEach((m, j) => {
+    let last = null;
+    weeks.forEach((wk, i) => {
+      if (!m.has(wk)) { last = null; return; }
+      const v = m.get(wk), [year, week] = wk.split('-');
+      if (last) svg.append(svgEl('line', {x1: last[0], y1: last[1], x2: x(i), y2: y(v), stroke: colors[j], 'stroke-width': 2.5}));
+      const c = svgEl('circle', {cx: x(i), cy: y(v), r: 3.5, fill: colors[j]}), title = svgEl('title');
+      title.textContent = `${metricName(ks[j])} · ${weekLabel({year, week})} · ${fmt(v)} ${unit(ks[j])}`;
+      c.append(title);
+      svg.append(c);
+      last = [x(i), y(v)];
+    });
+    const label = e('span'), swatch = e('i', undefined, 'key');
+    swatch.style.background = colors[j];
+    label.append(swatch, document.createTextNode(metricName(ks[j])));
+    $('legend').append(label);
+  });
+  wrap.append(svg);
+}
+function bars(r) {
+  const wrap = $('bars');
+  wrap.replaceChildren();
+  const ks = Object.keys(M).filter(k => M[k].group === '호흡기 검출률' && r.values[k]).sort((a, b) => r.values[b].value - r.values[a].value);
+  for (const k of ks) {
+    const row = e('div', undefined, 'bar-row'), track = e('div', undefined, 'bar-track'), bar = e('div', undefined, 'bar');
+    bar.style.width = r.values[k].value + '%';
+    track.setAttribute('aria-hidden', 'true');
+    track.append(bar);
+    row.append(e('span', metricName(k)), track, valueElement(r, k, 'strong', 'num'));
+    wrap.append(row);
+  }
+  if (!ks.length) wrap.append(e('p', t('detectionEmpty'), 'muted'));
+}
+function render() {
+  const r = selectedReport();
+  $('period').textContent = t('period', {year: r.year, week: r.week, range: startEnd(r)});
+  $('publication').textContent = t('publication', {date: dateText(r.published)}) + (r.revised ? t('revision', {date: dateText(r.revised)}) : '');
+  $('checked').textContent = t('checked', {date: dateText(DATA.last_checked)});
+  $('report').href = safeURL(r.source);
+  $('list').href = safeURL(DATA.bulletin_list);
+  const age = Math.floor((Date.now() - Date.parse(R[0].published + 'T00:00:00+09:00')) / 86400000);
+  let status = t(DATA.status === 'error' ? 'statusError' : DATA.status === 'seed' ? 'statusSeed' : 'statusOk');
+  if (age > 10) status += ' ' + t('statusStale');
+  $('status').textContent = status;
+  $('status').className = 'status' + (DATA.status === 'error' || age > 10 ? ' warn' : '');
+  $('kpis').replaceChildren();
+  for (const k of ['ili', 'viral_total', 'rsv_adm', 'gi_total']) {
+    const tile = e('div', undefined, 'kpi'), c = change(r, k);
+    tile.dataset.metric = k;
+    tile.append(e('small', metricName(k)), valueElement(r, k, 'div', 'big'), e('small', t('kpiComparison', {change: changeText(c)}), changeClass(c)));
+    if (r.values[k]?.last_year !== undefined) tile.append(e('small', t('lastYear', {value: `${fmt(r.values[k].last_year)} ${unit(k)}`})));
+    $('kpis').append(tile);
+  }
+  table(r);
+  chart(r);
+  bars(r);
+  const child = $('child');
+  child.replaceChildren(e('p', t('childHfmd', {value: valueText(r, 'hfmd_child')})));
+  const note = DATA.rsv_note;
+  if (note && r.year === note.year && r.week === note.week) {
+    const p = e('p', t('rsvCurrent', {total: fmt(note.total), child: fmt(note.child), share: fmt(note.share)}));
+    p.append(source(note.source, t('pressDate', {date: dateText(note.published)})));
+    child.append(p);
+  } else if (note) {
+    const p = e('p', t('rsvPrevious', {week: weekLabel(note), share: fmt(note.share)}), 'muted');
+    p.append(source(note.source));
+    child.append(p);
+  }
+}
+function viewURL() {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('week', key(selectedReport()));
+  return url;
+}
+function updateURL() {
+  try { history.replaceState(null, '', viewURL()); }
+  catch { /* Standalone files and restricted frames can still switch language. */ }
+}
+function applyLanguage(next, {persist = true, update = true} = {}) {
+  const reportKey = $('week').value || new URL(location.href).searchParams.get('week');
+  const group = $('group').value || 'all';
+  language = canonicalLanguage(next) || 'ko';
+  document.documentElement.lang = language;
+  document.title = dictionary().title;
+  document.querySelector('meta[name="description"]').content = dictionary().description;
+  $('language').value = language;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $('query').placeholder = t('search');
+  $('print-language').textContent = `${t('language')}: ${$('language').selectedOptions[0].textContent}`;
+  $('toast').textContent = '';
+  $('week').replaceChildren();
+  for (const r of R) {
+    const o = e('option', weekLabel(r));
+    o.value = key(r);
+    $('week').append(o);
+  }
+  $('week').value = R.some(r => key(r) === reportKey) ? reportKey : key(R[0]);
+  $('group').replaceChildren();
+  for (const g of ['all', ...order]) {
+    const o = e('option', g === 'all' ? t('allCategories') : groupName(g));
+    o.value = g;
+    $('group').append(o);
+  }
+  $('group').value = group;
+  if (persist) try { localStorage.setItem(STORAGE_KEY, language); } catch { /* Storage is optional. */ }
+  render();
+  if (update) updateURL();
+}
+
+$('language').addEventListener('change', () => applyLanguage($('language').value));
+$('week').addEventListener('change', () => { render(); updateURL(); });
+$('group').addEventListener('change', () => table(selectedReport()));
+$('query').addEventListener('input', () => table(selectedReport()));
+$('print').addEventListener('click', () => window.print());
+$('share').addEventListener('click', async () => {
+  if (!/^https?:$/.test(location.protocol)) { alert(t('localPreview')); return; }
+  const url = viewURL().href;
+  try {
+    if (navigator.share) await navigator.share({title: document.title, url});
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url);
+      $('toast').textContent = t('linkCopied');
+    } else prompt(t('sharePrompt'), url);
+  } catch (err) { if (err.name !== 'AbortError') prompt(t('sharePrompt'), url); }
+});
+$('csv').addEventListener('click', () => {
+  const r = selectedReport(), escape = s => '"' + String(s ?? '').replaceAll('"', '""') + '"';
+  const rows = [dictionary().csvHeaders, ...Object.entries(M).map(([k, m]) => [
+    r.year, r.week, metricName(k), groupName(m.group), unit(k), r.values[k]?.value ?? '',
+    r.values[k]?.approx ? t('approxYes') : '', r.values[k]?.source || r.source
+  ])];
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(row => row.map(escape).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+  const a = e('a');
+  a.href = url;
+  a.download = `infection-watch-${key(r)}-${language}.csv`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+window.addEventListener('popstate', () => {
+  const reportKey = new URL(location.href).searchParams.get('week');
+  $('week').value = R.some(r => key(r) === reportKey) ? reportKey : key(R[0]);
+  applyLanguage(initialLanguage(), {persist: false, update: false});
+});
+applyLanguage(initialLanguage(), {update: false});
+</script>
+</body>
+</html>

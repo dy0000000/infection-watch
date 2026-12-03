@@ -10,6 +10,8 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'site/template.html'
+      - 'site/app.js'
+      - 'site/locales/**'
       - 'requirements.txt'
       - '.github/workflows/publish.yml'
 concurrency:

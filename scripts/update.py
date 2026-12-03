@@ -134,9 +134,21 @@ def atomic(path,text):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(text,encoding='utf-8');tmp.replace(path)
 
 def render(data):
-    template=(ROOT/'site/template.html').read_text(encoding='utf-8'); payload=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
-    if template.count('__DATA_JSON__')!=1: raise ValueError('Missing or ambiguous data placeholder')
-    atomic(ROOT/'site/index.html',template.replace('__DATA_JSON__',payload))
+    template=(ROOT/'site/template.html').read_text(encoding='utf-8')
+    locales={lang:json.loads((ROOT/'site/locales'/f'{lang}.json').read_text(encoding='utf-8'))
+             for lang in ('ko','en','ja','zh-CN')}
+    app=(ROOT/'site/app.js').read_text(encoding='utf-8')
+    if re.search(r'</script',app,re.I): raise ValueError('Unexpected closing script tag in application source')
+    assets={
+        '__DATA_JSON__':json.dumps(data,ensure_ascii=False).replace('<','\\u003c'),
+        '__I18N_JSON__':json.dumps(locales,ensure_ascii=False).replace('<','\\u003c'),
+        '__APP_JS__':app,
+    }
+    for marker in assets:
+        if template.count(marker)!=1: raise ValueError(f'Missing or ambiguous placeholder: {marker}')
+    # All assets are embedded so the deployed/downloaded HTML stays self-contained.
+    rendered=re.sub(r'__(?:DATA_JSON|I18N_JSON|APP_JS)__',lambda m:assets[m[0]],template)
+    atomic(ROOT/'site/index.html',rendered)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--render-only',action='store_true');args=parser.parse_args()
