@@ -1,9 +1,215 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_checked": "2026-12-24T04:37:08+09:00",
-  "last_success": "2026-12-24T04:37:08+09:00",
+  "last_checked": "2026-12-24T19:27:05+09:00",
+  "last_success": "2026-12-24T19:27:05+09:00",
   "reports": [
+    {
+      "year": 2026,
+      "week": 51,
+      "published": "2026-12-24",
+      "revised": null,
+      "source": "https://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261224143056170&q_bbsSn=1010&q_clsfNo=2",
+      "values": {
+        "ili": {
+          "value": 41.5,
+          "approx": false,
+          "previous": 48.6,
+          "series": [
+            {
+              "week": 48,
+              "value": 48.2
+            },
+            {
+              "week": 49,
+              "value": 54.1
+            },
+            {
+              "week": 50,
+              "value": 48.6
+            },
+            {
+              "week": 51,
+              "value": 41.5
+            }
+          ]
+        },
+        "flu_adm": {
+          "value": 1280,
+          "approx": false,
+          "previous": 1580,
+          "series": [
+            {
+              "week": 48,
+              "value": 1375
+            },
+            {
+              "week": 49,
+              "value": 1756
+            },
+            {
+              "week": 50,
+              "value": 1580
+            },
+            {
+              "week": 51,
+              "value": 1280
+            }
+          ]
+        },
+        "flu_pcr": {
+          "value": 35.2,
+          "approx": false,
+          "previous": 37.9,
+          "series": [
+            {
+              "week": 48,
+              "value": 32.8
+            },
+            {
+              "week": 49,
+              "value": 42.2
+            },
+            {
+              "week": 50,
+              "value": 37.9
+            },
+            {
+              "week": 51,
+              "value": 35.2
+            }
+          ]
+        },
+        "covid_adm": {
+          "value": 154,
+          "approx": false,
+          "previous": 171,
+          "series": [
+            {
+              "week": 48,
+              "value": 220
+            },
+            {
+              "week": 49,
+              "value": 195
+            },
+            {
+              "week": 50,
+              "value": 171
+            },
+            {
+              "week": 51,
+              "value": 154
+            }
+          ]
+        },
+        "covid_pcr": {
+          "value": 5.6,
+          "approx": false,
+          "previous": 4.4,
+          "series": [
+            {
+              "week": 48,
+              "value": 5
+            },
+            {
+              "week": 49,
+              "value": 4.1
+            },
+            {
+              "week": 50,
+              "value": 4.4
+            },
+            {
+              "week": 51,
+              "value": 5.6
+            }
+          ]
+        },
+        "viral_total": {
+          "value": 2818,
+          "approx": false,
+          "previous": 3039,
+          "last_year": 1487
+        },
+        "bacterial_total": {
+          "value": 42,
+          "approx": false,
+          "previous": 47,
+          "last_year": 42
+        },
+        "gi_total": {
+          "value": 676,
+          "approx": false,
+          "previous": 632
+        },
+        "sari_total": {
+          "value": 342,
+          "approx": false,
+          "previous": 443,
+          "last_year": 286
+        },
+        "hfmd": {
+          "value": 1.8,
+          "approx": false,
+          "previous": 2
+        },
+        "entero": {
+          "value": 4,
+          "approx": false,
+          "previous": 10
+        },
+        "hfmd_child": {
+          "value": 2.6,
+          "approx": false
+        },
+        "rhino_adm": {
+          "value": 347,
+          "approx": true
+        },
+        "rhino_pcr": {
+          "value": 13.3,
+          "approx": false
+        },
+        "rsv_adm": {
+          "value": 524,
+          "approx": true
+        },
+        "seasonal_corona_pcr": {
+          "value": 16,
+          "approx": false
+        },
+        "myco_adm": {
+          "value": 37,
+          "approx": true
+        },
+        "chlamydia_adm": {
+          "value": 5,
+          "approx": true
+        },
+        "campy": {
+          "value": 84,
+          "approx": true
+        },
+        "salmonella": {
+          "value": 56,
+          "approx": true
+        },
+        "ecoli": {
+          "value": 51,
+          "approx": true
+        },
+        "noro": {
+          "value": 289,
+          "approx": true,
+          "change": 1
+        },
+        "rota": {
+          "value": 81,
+          "approx": true
+        }
+      }
+    },
     {
       "year": 2026,
       "week": 50,
