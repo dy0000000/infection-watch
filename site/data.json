@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "error",
-  "last_checked": "2027-01-01T20:10:07+09:00",
-  "last_success": "2027-01-01T05:33:35+09:00",
+  "status": "ok",
+  "last_checked": "2027-01-02T05:53:07+09:00",
+  "last_success": "2027-01-02T05:53:07+09:00",
   "reports": [
     {
       "year": 2026,
